@@ -1,0 +1,46 @@
+modules:
+  jira:issuePanel:
+    - key: context-lens-panel
+      resource: panel-ui
+      resolver:
+        function: context-resolver
+      viewportSize: medium
+      title: ContextLens · Teamwork Graph
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  rovo:agent:
+    - key: context-lens-agent
+      name: ContextLens Steward
+      description: Surfaces Teamwork Graph goals, decisions, blockers, and context gaps for any Jira issue.
+      prompt: >
+        You are ContextLens Steward. Use the getIssueContext action to fetch linked Teamwork Graph
+        goals, Confluence decisions, and upstream blockers for a Jira issue. Highlight missing ADRs
+        or unlinked dependencies clearly.
+      actions:
+        - get-issue-context
+  action:
+    - key: get-issue-context
+      name: Get Issue Teamwork Graph Context
+      function: context-resolver
+      actionVerb: GET
+      description: Fetches Teamwork Graph edges, linked Confluence decisions, and computes Context Health Score.
+      inputs:
+        issueKey:
+          title: Jira Issue Key
+          type: string
+          required: true
+          description: The Jira issue key (for example PROJ-104)
+  function:
+    - key: context-resolver
+      handler: index.handler
+resources:
+  - key: panel-ui
+    path: static/panel
+permissions:
+  scopes:
+    - read:jira-work
+    - read:confluence-content.summary
+    - read:graph:jira
+app:
+  runtime:
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000

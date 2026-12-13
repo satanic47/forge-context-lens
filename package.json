@@ -1,0 +1,14 @@
+{
+  "name": "forge-context-lens",
+  "version": "1.0.0",
+  "description": "Codegeist 2026 Atlassian Forge app integrating Jira, Rovo, and Teamwork Graph context",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/context.test.mjs"
+  },
+  "dependencies": {
+    "@forge/api": "^4.1.0",
+    "@forge/resolver": "^1.6.0"
+  },
+  "license": "MIT"
+}
